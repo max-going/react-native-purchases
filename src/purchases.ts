@@ -101,7 +101,9 @@ eventEmitter?.addListener(
   "Purchases-LogHandlerEvent",
   ({ logLevel, message }: { logLevel: LOG_LEVEL; message: string }) => {
     const logLevelEnum = LOG_LEVEL[logLevel];
-    customLogHandler(logLevelEnum, message);
+    if (customLogHandler && typeof customLogHandler === 'function') {
+        customLogHandler(logLevelEnum, message);
+    }
   }
 );
 
